@@ -1,7 +1,4 @@
-export interface City {
-  id: number;
-  name: string;
-}
+import type { City } from "../types/city";
 
 export const cities: City[] = [
   { id: 1, name: "Москва" },
