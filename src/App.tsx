@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { cities, type City } from "./data/cities";
 import { ConstructorSelection } from "./components/ConstructorSelection";
+import { CitySelector } from "./components/CitySelector";
 
 function App() {
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
@@ -11,15 +12,11 @@ function App() {
       description={`Например "Москва"`}
       value={selectedCity?.name}
     >
-      <ul>
-        {cities.map((city) => (
-          <li key={city.id}>
-            <button onClick={() => setSelectedCity(city)}>
-              {city.name}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <CitySelector
+        cities={cities}
+        value={selectedCity}
+        onChange={setSelectedCity}
+      />
     </ConstructorSelection>
   );
 }
