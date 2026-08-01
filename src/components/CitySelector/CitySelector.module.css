@@ -63,3 +63,10 @@
 .button:hover {
   background-color: rgba(0, 0, 0, 0.05);
 }
+
+.emptyState {
+  padding: 20px;
+  text-align: center;
+  color: #5F6C7B;
+  font-size: 16px;
+}

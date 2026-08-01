@@ -23,6 +23,11 @@ export function CountrySelector({
     columns[columnIndex].push(country);
   });
 
+  // Если нет результатов поиска
+  if (sortedCountries.length === 0) {
+    return null; // Просто ничего не рендерим
+  }
+
   return (
     <div className={styles.container}>
       {/* Заголовок */}
