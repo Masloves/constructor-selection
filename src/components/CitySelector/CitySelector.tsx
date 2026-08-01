@@ -1,5 +1,5 @@
 import type { City } from "../../types/city";
-import styles from './CitySelector.module.css';
+import styles from "./CitySelector.module.css";
 import clsx from "clsx";
 
 interface CitySelectorProps {
@@ -12,7 +12,9 @@ export function CitySelector({
   onSelect,
 }: CitySelectorProps) {
   // Сортируем города по алфавиту
-  const sortedCities = [...cities].sort((a, b) => a.name.localeCompare(b.name));
+  const sortedCities = [...cities].sort((a, b) =>
+    a.name.localeCompare(b.name)
+  );
 
   // Часто нажимаемые - только Москва и Санкт-Петербург
   const frequentCityNames = ["Москва", "Санкт-Петербург"];
@@ -39,52 +41,72 @@ export function CitySelector({
     frequentColumns[index].push(city);
   });
 
+  // Если нет результатов поиска
+  if (sortedCities.length === 0) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.emptyState}>
+          Ничего не найдено
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.container}>
       {/* Секция 1: Заголовок */}
       <div className={styles.title}>Города России</div>
 
       {/* Секция 2: Часто нажимаемые в 3 колонки */}
-      <div className={clsx(styles.columnsWrapper, styles.frequentColumns)}>
-        {frequentColumns.map((columnCities, colIndex) => (
-          <div key={colIndex} className={styles.column}>
-            <ul className={styles.list}>
-              {columnCities.map((city) => (
-                <li key={city.id} className={styles.listItem}>
-                  <button
-                    type="button"
-                    onClick={() => onSelect(city)}
-                    className={styles.button}
-                  >
-                    {city.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      {frequentCities.length > 0 && (
+        <div className={clsx(styles.columnsWrapper, styles.frequentColumns)}>
+          {frequentColumns.map((columnCities, colIndex) => (
+            <div key={colIndex} className={styles.column}>
+              <ul className={styles.list}>
+                {columnCities.map((city) => (
+                  <li key={city.id} className={styles.listItem}>
+                    <button
+                      type="button"
+                      onClick={() => onSelect(city)}
+                      className={clsx(styles.button, styles.frequentButton)}
+                    >
+                      {city.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Разделитель между секциями */}
+      {frequentCities.length > 0 && restCities.length > 0 && (
+        <div className={styles.divider} />
+      )}
 
       {/* Секция 3: Остальные города в 3 колонки */}
-      <div className={styles.columnsWrapper}>
-        {columns.map((columnCities, colIndex) => (
-          <div key={colIndex} className={styles.column}>
-            <ul className={styles.list}>
-              {columnCities.map((city) => (
-                <li key={city.id} className={styles.listItem}>
-                  <button
-                    type="button"
-                    onClick={() => onSelect(city)}
-                    className={styles.button}
-                  >
-                    {city.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      {restCities.length > 0 && (
+        <div className={styles.columnsWrapper}>
+          {columns.map((columnCities, colIndex) => (
+            <div key={colIndex} className={styles.column}>
+              <ul className={styles.list}>
+                {columnCities.map((city) => (
+                  <li key={city.id} className={styles.listItem}>
+                    <button
+                      type="button"
+                      onClick={() => onSelect(city)}
+                      className={styles.button}
+                    >
+                      {city.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
