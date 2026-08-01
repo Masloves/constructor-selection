@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
+import styles from './ConstructorSelection.module.css';
+import MapMarkerIcon from '../../assets/mapMarker.svg?react'
 
 interface ConstructorSelectionProps {
   title: string;
@@ -17,15 +19,36 @@ export function ConstructorSelection({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div>
-      <h2>{title}</h2>
-      <p>{value || description}</p>
+    <div className={styles.card}>
+      <div className={styles.header}>
+        <div className={styles.icon}>
+          <MapMarkerIcon />
+        </div>
 
-      <button onClick={() => setIsOpen(!isOpen)}>
-        {isOpen ? "Свернуть" : "Добавить +"}
+        <div className={styles.info}>
+          <h2 className={styles.title}>{title}</h2>
+
+          <p className={styles.description}>
+            {value ?? description}
+          </p>
+        </div>
+      </div>
+
+      <button
+        className={styles.trigger}
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <span>
+          {isOpen ? "Свернуть" : "Добавить +"}
+        </span>
       </button>
 
-      {isOpen && children}
+      {isOpen && (
+        <div className={styles.content}>
+          {children}
+        </div>
+      )}
     </div>
   );
 }

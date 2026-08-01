@@ -1,0 +1,44 @@
+.card {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 20px;
+  max-width: 920px;
+  width: 100%;
+  border: 1px solid #5F6C7B;
+  border-radius: 12px;
+  background-color: #DFE2E5;
+}
+
+.header {
+  display: flex;
+  gap: 20px;
+}
+
+.icon {
+  color: #1A1A1A;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  color: #1A1A1A;
+}
+
+.description {
+  color: #5F6C7B;
+}
+
+.trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.content {
+
+}

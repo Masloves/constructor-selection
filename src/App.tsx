@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { cities, type City } from "./data/cities";
+import { cities } from "./data/cities";
+import type { City } from "./types/city"
 import { ConstructorSelection } from "./components/ConstructorSelection";
 import { CitySelector } from "./components/CitySelector";
 
@@ -14,7 +15,6 @@ function App() {
     >
       <CitySelector
         cities={cities}
-        value={selectedCity}
         onChange={setSelectedCity}
       />
     </ConstructorSelection>
