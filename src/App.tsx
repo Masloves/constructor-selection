@@ -7,8 +7,9 @@ function App() {
 
   return (
     <ConstructorSelection
-      title="Город"
-      description="Выберите город"
+      title="Откуда едем?"
+      description={`Например "Москва"`}
+      value={selectedCity?.name}
     >
       <ul>
         {cities.map((city) => (
@@ -19,8 +20,6 @@ function App() {
           </li>
         ))}
       </ul>
-
-      {selectedCity && <p>{selectedCity.name}</p>}
     </ConstructorSelection>
   );
 }

@@ -1,22 +1,31 @@
 import type { ReactNode } from "react";
+import { useState } from "react";
 
 interface ConstructorSelectionProps {
   title: string;
   description: string;
+  value?: string;
   children: ReactNode;
 }
 
 export function ConstructorSelection({
   title,
   description,
+  value,
   children,
 }: ConstructorSelectionProps) {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <div>
       <h2>{title}</h2>
-      <p>{description}</p>
+      <p>{value || description}</p>
 
-      <div>{children}</div>
+      <button onClick={() => setIsOpen(!isOpen)}>
+        {isOpen ? "Свернуть" : "Добавить +"}
+      </button>
+
+      {isOpen && children}
     </div>
   );
 }
