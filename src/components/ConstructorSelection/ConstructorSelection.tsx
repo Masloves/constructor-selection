@@ -1,51 +1,105 @@
 import type { ReactNode } from "react";
-import { useState } from "react";
 import styles from './ConstructorSelection.module.css';
-import MapMarkerIcon from '../../assets/mapMarker.svg?react'
+import clsx from "clsx";
 
 interface ConstructorSelectionProps {
+  icon: ReactNode;
   title: string;
   description: string;
   value?: string;
+  isOpen: boolean;
+  onToggle: () => void;
   children: ReactNode;
 }
 
 export function ConstructorSelection({
+  icon,
   title,
   description,
   value,
+  isOpen,
+  onToggle,
   children,
 }: ConstructorSelectionProps) {
-  const [isOpen, setIsOpen] = useState(false);
+
+  const status = isOpen
+    ? {
+        text: "Свернуть",
+        icon: "⌃",
+        color: "#0E68D4",
+      }
+    : value
+      ? {
+          text: "Готово",
+          icon: "✓",
+          color: "#3CB371",
+        }
+      : {
+          text: "Добавить",
+          icon: "+",
+          color: undefined,
+        };
+
+  const cardColor = status.color;
+  const shouldColorTitle = isOpen;
+
+  const hexToRgba = (hex: string, alpha: number) => {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  };
+
+  const iconBgColor = cardColor ? hexToRgba(cardColor, 0.1) : undefined;
 
   return (
-    <div className={styles.card}>
+    <div
+      className={clsx(styles.card, {
+        [styles.cardOpen]: isOpen,
+        [styles.cardWithColor]: cardColor,
+      })}
+      style={cardColor ? { borderColor: cardColor } : undefined}
+      onClick={onToggle}
+    >
       <div className={styles.header}>
-        <div className={styles.icon}>
-          <MapMarkerIcon />
+        <div className={styles.main}>
+          <div
+            className={styles.iconWrapper}
+            style={iconBgColor ? { backgroundColor: iconBgColor } : undefined}
+          >
+            <div
+              className={styles.icon}
+              style={cardColor ? { color: cardColor } : undefined}
+            >
+              {icon}
+            </div>
+          </div>
+
+          <div className={styles.info}>
+            <h2
+              className={styles.title}
+              style={shouldColorTitle && cardColor ? { color: cardColor } : undefined}
+            >
+              {title}
+            </h2>
+
+            <p className={styles.description}>
+              {value ?? description}
+            </p>
+          </div>
         </div>
 
-        <div className={styles.info}>
-          <h2 className={styles.title}>{title}</h2>
-
-          <p className={styles.description}>
-            {value ?? description}
-          </p>
+        <div
+          className={styles.status}
+          style={cardColor ? { color: cardColor } : undefined}
+        >
+          <span>{status.text}</span>
+          <span>{status.icon}</span>
         </div>
       </div>
 
-      <button
-        className={styles.trigger}
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        <span>
-          {isOpen ? "Свернуть" : "Добавить +"}
-        </span>
-      </button>
-
       {isOpen && (
-        <div className={styles.content}>
+        <div className={styles.body} onClick={(e) => e.stopPropagation()}>
           {children}
         </div>
       )}

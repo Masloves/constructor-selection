@@ -1,0 +1,53 @@
+import type { Country } from "../../types/country";
+import styles from "./CountrySelector.module.css";
+
+interface CountrySelectorProps {
+  countries: Country[];
+  onSelect: (country: Country) => void;
+}
+
+export function CountrySelector({
+  countries,
+  onSelect,
+}: CountrySelectorProps) {
+  // Сортируем страны по алфавиту
+  const sortedCountries = [...countries].sort((a, b) =>
+    a.name.localeCompare(b.name)
+  );
+
+  // Разбиваем страны по 3 колонкам
+  const columns: Country[][] = [[], [], []];
+
+  sortedCountries.forEach((country, index) => {
+    const columnIndex = index % 3;
+    columns[columnIndex].push(country);
+  });
+
+  return (
+    <div className={styles.container}>
+      {/* Заголовок */}
+      <div className={styles.title}>Другие страны</div>
+
+      {/* Страны в 3 колонки */}
+      <div className={styles.columnsWrapper}>
+        {columns.map((columnCountries, colIndex) => (
+          <div key={colIndex} className={styles.column}>
+            <ul className={styles.list}>
+              {columnCountries.map((country) => (
+                <li key={country.id} className={styles.listItem}>
+                  <button
+                    type="button"
+                    onClick={() => onSelect(country)}
+                    className={styles.button}
+                  >
+                    {country.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

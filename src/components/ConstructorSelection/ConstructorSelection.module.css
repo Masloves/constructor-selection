@@ -1,21 +1,33 @@
 .card {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   padding: 16px 20px;
   max-width: 920px;
   width: 100%;
   border: 1px solid #5F6C7B;
   border-radius: 12px;
-  background-color: #DFE2E5;
+  background-color: rgba(223, 226, 229, 0.2);;
+  cursor: pointer;
+  gap: 12px;
+}
+
+.cardOpen {
+  background-color: #FFFFFF;
 }
 
 .header {
   display: flex;
-  gap: 20px;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
 }
 
 .icon {
   color: #1A1A1A;
+}
+
+.iconWrapper{
+  border-radius: 8px;
 }
 
 .info {
@@ -32,13 +44,14 @@
   color: #5F6C7B;
 }
 
-.trigger {
+.status {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  cursor: pointer;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
-.content {
-
+.main {
+  display: flex;
+  gap: 20px;
 }
