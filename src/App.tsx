@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { cities, type City } from "./data/cities";
+import { ConstructorSelection } from "./components/ConstructorSelection";
 
 function App() {
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
 
   return (
-    <>
-      <h1>Выберите город</h1>
-
+    <ConstructorSelection
+      title="Город"
+      description="Выберите город"
+    >
       <ul>
         {cities.map((city) => (
           <li key={city.id}>
@@ -19,7 +21,7 @@ function App() {
       </ul>
 
       {selectedCity && <p>{selectedCity.name}</p>}
-    </>
+    </ConstructorSelection>
   );
 }
 
