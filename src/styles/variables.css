@@ -1,0 +1,20 @@
+:root {
+  --color-primary: #0E68D4;
+  --color-success: #3CB371;
+
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #5F6C7B;
+
+  --color-border: #D1D5D9;
+  --color-border-secondary: #5F6C7B;
+
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: rgba(223, 226, 229, 0.2);
+
+  --color-hover: rgba(0, 0, 0, 0.05);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  --font-weight-semibold: 600;
+}

@@ -41,17 +41,6 @@ export function CitySelector({
     frequentColumns[index].push(city);
   });
 
-  // Если нет результатов поиска
-  if (sortedCities.length === 0) {
-    return (
-      <div className={styles.container}>
-        <div className={styles.emptyState}>
-          Ничего не найдено
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className={styles.container}>
       {/* Секция 1: Заголовок */}
@@ -78,11 +67,6 @@ export function CitySelector({
             </div>
           ))}
         </div>
-      )}
-
-      {/* Разделитель между секциями */}
-      {frequentCities.length > 0 && restCities.length > 0 && (
-        <div className={styles.divider} />
       )}
 
       {/* Секция 3: Остальные города в 3 колонки */}

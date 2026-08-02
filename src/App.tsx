@@ -7,7 +7,9 @@ import { ConstructorSelection } from "./components/ConstructorSelection";
 import { CitySelector } from "./components/CitySelector";
 import { CountrySelector } from "./components/CountrySelector";
 import { SearchInput } from "./components/SearchInput";
-import MapMarkerIcon from './assets/mapMarker.svg?react';
+import MapMarkerIcon from './assets/icons/MapMarker.svg?react';
+import AlertIcon from './assets/icons/AlertIcon.svg?react';
+import { EmptyState } from "./components/EmptyState/EmptyState";
 
 function App() {
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
@@ -33,43 +35,61 @@ function App() {
     );
   }, [countries, searchQuery]);
 
+  const hasResults =
+  filteredCities.length > 0 ||
+  filteredCountries.length > 0;
+
   const displayValue = selectedCountry?.name ?? selectedCity?.name;
 
   return (
-    <ConstructorSelection
-      icon={<MapMarkerIcon />}
-      title="Откуда едем?"
-      description={`Например "Москва"`}
-      value={displayValue}
-      isOpen={isOpen}
-      onToggle={() => setIsOpen(prev => !prev)}
-    >
-      <SearchInput
-        value={searchQuery}
-        onChange={setSearchQuery}
-        placeholder="Начните вводить название, а мы подскажем"
-      />
+    <main className="page">
+      <ConstructorSelection
+        icon={<MapMarkerIcon />}
+        title="Откуда едем?"
+        description={`Например "Москва"`}
+        value={displayValue}
+        isOpen={isOpen}
+        onToggle={() => setIsOpen(prev => !prev)}
+      >
+        <SearchInput
+          id="city-search"
+          name="city-search"
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="Начните вводить название, а мы подскажем"
+        />
 
-      <CitySelector
-        cities={filteredCities}
-        onSelect={(city) => {
-          setSelectedCity(city);
-          setSelectedCountry(null);
-          setIsOpen(false);
-          setSearchQuery("");
-        }}
-      />
+        {hasResults ? (
+          <>
+            <CitySelector
+              cities={filteredCities}
+              onSelect={(city) => {
+                setSelectedCity(city);
+                setSelectedCountry(null);
+                setIsOpen(false);
+                setSearchQuery("");
+              }}
+            />
 
-      <CountrySelector
-        countries={filteredCountries}
-        onSelect={(country) => {
-          setSelectedCountry(country);
-          setSelectedCity(null);
-          setIsOpen(false);
-          setSearchQuery("");
-        }}
-      />
-    </ConstructorSelection>
+            <CountrySelector
+              countries={filteredCountries}
+              onSelect={(country) => {
+                setSelectedCountry(country);
+                setSelectedCity(null);
+                setIsOpen(false);
+                setSearchQuery("");
+              }}
+            />
+          </>
+        ) : (
+          <EmptyState
+            icon={<AlertIcon />}
+            title="Город не найден"
+            description="Проверьте написание — или выберите город из списка."
+          />
+        )}
+      </ConstructorSelection>
+    </main>
   );
 }
 
