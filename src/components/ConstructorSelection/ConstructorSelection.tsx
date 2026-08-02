@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import styles from './ConstructorSelection.module.css';
 import clsx from "clsx";
-
+import PlusIcon from '../../assets/icons/PlusIcon.svg?react';
+import CheckmarkIcon from '../../assets/icons/CheckmarkIcon.svg?react';
+import ArrowUpIcon from '../../assets/icons/ArrowUpIcon.svg?react'
 interface ConstructorSelectionProps {
   icon: ReactNode;
   title: string;
@@ -25,18 +27,18 @@ export function ConstructorSelection({
   const status = isOpen
     ? {
         text: "Свернуть",
-        icon: "⌃",
+        icon: <ArrowUpIcon />,
         color: "#0E68D4",
       }
     : value
       ? {
           text: "Готово",
-          icon: "✓",
+          icon: <CheckmarkIcon />,
           color: "#3CB371",
         }
       : {
           text: "Добавить",
-          icon: "+",
+          icon: <PlusIcon />,
           color: undefined,
         };
 
@@ -99,7 +101,7 @@ export function ConstructorSelection({
       </div>
 
       {isOpen && (
-        <div className={styles.body} onClick={(e) => e.stopPropagation()}>
+        <div className={styles.content} onClick={(e) => e.stopPropagation()}>
           {children}
         </div>
       )}
